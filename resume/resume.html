@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Om Sawant - Resume</title>
+<style>
+  @page { size: A4; margin: 0.3in 0.38in 0.22in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Latin Modern Roman", "CMU Serif", "Times New Roman", serif; font-size: 10pt; line-height: 1.12; color: #000; }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 2pt; }
+  h1 { font-size: 20pt; font-weight: 700; letter-spacing: 0.2pt; }
+  .contact { font-size: 9pt; margin-top: 3pt; }
+  .contact + .contact { margin-top: 1pt; }
+  .sep { margin: 0 5pt; }
+  h2 { font-size: 11pt; font-weight: 400; text-transform: uppercase; letter-spacing: 0.8pt; border-bottom: 0.7pt solid #000; margin: 6pt 0 2.5pt; padding-bottom: 1pt; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .entry { margin: 0 0 2.5pt 9pt; }
+  .entry .row:first-child b { font-size: 10pt; }
+  .sub { font-style: italic; font-size: 9pt; }
+  ul { margin: 1pt 0 0 22pt; }
+  li { font-size: 9pt; margin-bottom: 0.6pt; }
+  .summary, .skills { font-size: 9pt; margin-left: 9pt; }
+  .skills div { margin-bottom: 0.8pt; }
+  .proj { font-size: 9pt; }
+  code { font-family: "Courier New", monospace; font-size: 9pt; }
+  ul.circle { list-style: circle; margin-left: 24pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Om Sawant</h1>
+  <p class="contact">Navi Mumbai, Maharashtra, India<span class="sep">|</span>+91-9137883718<span class="sep">|</span><a href="mailto:omoffice1305@gmail.com">omoffice1305@gmail.com</a></p>
+  <p class="contact"><a href="https://www.linkedin.com/in/om-sawant-48155a32a/">linkedin.com/in/om-sawant-48155a32a</a><span class="sep">|</span><a href="https://github.com/OmSawant13">github.com/OmSawant13</a></p>
+</header>
+
+<h2>Summary</h2>
+<p class="summary">Computer Science undergraduate and full-stack developer with production experience in React Native, Node.js, and Express. Shipped features for a subscription-management platform and led engineering for an early-stage consumer app. Builds AI systems with LLM APIs (Gemini, Llama), RAG, and computer vision (OpenCV, MediaPipe).</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><b>ITM Skills University</b><span>Navi Mumbai, India</span></div>
+  <div class="row sub"><span>Bachelor of Technology, Computer Science and Engineering; CGPA: 8.50/10</span><span>2024 – 2028</span></div>
+  <ul><li><b>Relevant Coursework:</b> Data Structures, Algorithms, DBMS, Operating Systems, OOP</li></ul>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <div><b>Languages:</b> Python, C++, JavaScript (ES6+), SQL, HTML5, CSS3</div>
+  <div><b>Frontend:</b> React.js, React Native, Three.js, Responsive Web Design</div>
+  <div><b>Backend:</b> Node.js, Express.js, FastAPI, REST APIs, Socket.io, SSE, JWT Auth, bcrypt, Helmet, Rate Limiting</div>
+  <div><b>Databases:</b> MongoDB, MySQL, SQLite</div>
+  <div><b>AI/ML &amp; CV:</b> Gemini API (2.0 Flash, Vision), Llama 3.2 (Ollama), LangGraph, Groq, RAG, LiveKit, OpenCV, Tesseract, MediaPipe</div>
+  <div><b>DevOps &amp; Tools:</b> Docker, Git, GitHub, Firebase (FCM, Hosting), pytest, Agile/Scrum</div>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><b>Bundlwise (by IIM Kozhikode)</b><span>Remote</span></div>
+  <div class="row sub"><span>Full-Stack Developer</span><span>Apr 2026 – Oct 2026</span></div>
+  <ul>
+    <li>Shipped features end-to-end across the React Native frontend and Node.js/Express backend of a subscription-management platform, from requirements and API integration through deployment in Agile sprints.</li>
+    <li>Built reusable React Native components and core app screens, standardizing UI patterns for faster builds.</li>
+    <li>Implemented REST APIs and JWT auth flows powering subscription tracking, renewal reminders, and user management.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><b>Desi Destiny (Consumer Dating App Startup)</b><span>Remote</span></div>
+  <div class="row sub"><span>Software Developer</span><span>Sep 2025 – Jan 2026</span></div>
+  <ul>
+    <li>Led the frontend and backend engineering team building a consumer dating app, owning architecture decisions, sprint planning, task allocation, and delivery timelines.</li>
+    <li>Built secure authentication, real-time chat, and engagement features on scalable database schemas.</li>
+    <li>Coordinated developers, designers, and business strategists across UI/UX, API integration, backend, and deployment.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row proj"><span><b>CodeForge – Coding Judge &amp; Placement Prep Platform</b> | <i>React, Node.js, MongoDB, Docker, Socket.io</i></span><span>Nov 2025</span></div>
+  <ul>
+    <li>Built a LeetCode-style judge with a Monaco IDE, 175 DSA problems (1,134 hidden tests), live Socket.io verdicts, timed contests, and a 58-day curriculum (18 modules).</li>
+    <li>Sandboxed every submission in a hardened Docker container (no network, read-only filesystem, 512 MB memory cap, PID limit, non-root user) for Python, Java, C++17, and Node.js, with JWT refresh-token rotation.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row proj"><span><b>Private Result Dispatcher</b> | <i>FastAPI, OpenCV, Tesseract, Gemini API, MongoDB</i></span><span>Sep 2026</span></div>
+  <ul>
+    <li>Built a privacy-first portal that parses marksheet PDFs and emails each student only their own result, replacing publicly shared batch sheets.</li>
+    <li>Engineered a layout-agnostic OCR pipeline (OpenCV grid fitting, glyph-shape clustering) that sends only low-confidence crops to Gemini for batched verification, with zero PII reaching the LLM.</li>
+    <li>Validated on 497 real student records with 26 <code>pytest</code> tests; added a rule-based <code>NEEDS_REVIEW</code> queue, live SSE progress streaming, and Gmail OAuth/SMTP dispatch.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row proj"><span><b>AI News Agent – Telegram Bot</b> | <i>Python, LangGraph, Groq, Brave API, SQLite, MCP</i></span><span>Nov 2026</span></div>
+  <ul>
+    <li>Built a LangGraph pipeline that curates, verifies, and delivers Indian and tech news to Telegram three times a day, with duplicate-free delivery.</li>
+    <li>Marked stories verified only when 2+ trusted outlets reported them (via Brave Search); added interactive story discussions, fact-checking, and live market data.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row proj"><span><b>Vibe – Dating App</b> | <i>React Native, Node.js, Express</i></span><span>Oct 2026</span></div>
+  <ul>
+    <li>Designed the core onboarding flow (phone-number OTP verification, name and gender selection) with a consistent, gender-neutral visual direction.</li>
+    <li>Developed the discovery and matches interface with clear navigation, restrained styling, and reusable UI components for a smooth user experience.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row proj"><span><b>RoboGui-Arm – 6-DOF Robotic Arm HMI &amp; Gesture Control</b> | <i>Three.js, MediaPipe, JavaScript</i></span><span>Apr 2026</span></div>
+  <ul>
+    <li>Built a 6-DOF robotic arm simulator in Three.js with analytical forward/inverse kinematics, joint limits, reachability point clouds, and waypoint playback.</li>
+    <li>Added in-browser gesture control via MediaPipe Hands (WebAssembly), mapping wrist position, palm depth, and fist detection to EMA-smoothed 3D targets.</li>
+  </ul>
+</div>
+<p class="summary" style="margin-top:2pt"><b>Additional:</b> <i>Astra</i> (AI voice assistant; FastMCP, LiveKit, Gemini) | <i>8eenStore</i> (React e-commerce, customer + admin dashboards) | <i>Social Media Backup System</i> (Node.js media backup and restore) | <i>Health &amp; Wellness App</i> (preventive-care hackathon build)</p>
+
+<h2>Leadership &amp; Achievements</h2>
+<ul class="circle">
+  <li><b>Mentor, Idea Frame Hackathon – ITM Skills University (Aug 2026):</b> Selected to mentor teams on ideation, technical feasibility, and prototyping, guiding them from problem statement to working demo.</li>
+  <li><b>Hackathons (2024 – Present):</b> Led multidisciplinary teams in 4+ national-level hackathons including Mumbai Hacks, shipping AI, EdTech, HealthTech, and Travel-Tech prototypes under tight deadlines.</li>
+</ul>
+</body>
+</html>
