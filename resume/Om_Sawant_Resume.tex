@@ -1,0 +1,191 @@
+%------------------------
+% ATS-Optimized Resume
+% Base template: Om Sawant (MIT License)
+%
+% COMPILE WITH pdfLaTeX (not XeLaTeX / LuaLaTeX).
+%------------------------
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{%
+  \usepackage[T1]{fontenc}%
+  \usepackage{lmodern}%
+}{}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-.72in}
+\addtolength{\textheight}{1.55in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1 \vspace{-2pt}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-6pt}
+}
+
+\renewcommand{\labelitemii}{$\circ$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Om Sawant}} \\ \vspace{3pt}
+    \small Navi Mumbai, Maharashtra, India $|$ +91-9137883718 $|$
+    \href{mailto:omoffice1305@gmail.com}{omoffice1305@gmail.com} \\ \vspace{2pt}
+    \small \href{https://www.linkedin.com/in/om-sawant-48155a32a/}{linkedin.com/in/om-sawant-48155a32a} $|$
+    \href{https://github.com/OmSawant13}{github.com/OmSawant13}
+\end{center}
+\vspace{-8pt}
+
+\section{Summary}
+\vspace{1pt}
+\small{Computer Science undergraduate and full-stack developer with production experience in React Native, Node.js, and Express. Shipped features for a subscription-management platform and led engineering for an early-stage consumer app. Builds AI systems with LLM APIs (Gemini, Llama), RAG, and computer vision (OpenCV, MediaPipe).}
+\vspace{-2pt}
+
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {ITM Skills University}{Navi Mumbai, India}
+    {Bachelor of Technology, Computer Science and Engineering; CGPA: 8.50/10}{2024 -- 2028}
+  \resumeItemListStart
+    \resumeItem{\textbf{Relevant Coursework:} Data Structures, Algorithms, DBMS, Operating Systems, OOP}
+  \resumeItemListEnd
+\resumeSubHeadingListEnd
+\vspace{-4pt}
+
+\section{Technical Skills}
+\resumeSubHeadingListStart
+  \item[]
+  \small{
+    \textbf{Languages:} Python, C++, JavaScript (ES6+), SQL, HTML5, CSS3 \\ \vspace{1pt}
+    \textbf{Frontend:} React.js, React Native, Three.js, Responsive Web Design \\ \vspace{1pt}
+    \textbf{Backend:} Node.js, Express.js, FastAPI, REST APIs, Socket.io, SSE, JWT Auth, bcrypt, Helmet, Rate Limiting \\ \vspace{1pt}
+    \textbf{Databases:} MongoDB, MySQL, SQLite \\ \vspace{1pt}
+    \textbf{AI/ML \& CV:} Gemini API (2.0 Flash, Vision), Llama 3.2 (Ollama), LangGraph, Groq, RAG, LiveKit, OpenCV, Tesseract, MediaPipe \\ \vspace{1pt}
+    \textbf{DevOps \& Tools:} Docker, Git, GitHub, Firebase (FCM, Hosting), pytest, Agile/Scrum
+  }
+\resumeSubHeadingListEnd
+\vspace{-6pt}
+
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {Bundlwise (by IIM Kozhikode)}{Remote}
+  {Full-Stack Developer}{Apr 2026 -- Oct 2026}
+\resumeItemListStart
+  \resumeItem{Shipped features end-to-end across the React Native frontend and Node.js/Express backend of a subscription-management platform, from requirements and API integration through deployment in Agile sprints.}
+  \resumeItem{Built reusable React Native components and core app screens, standardizing UI patterns for faster builds.}
+  \resumeItem{Implemented REST APIs and JWT auth flows powering subscription tracking, renewal reminders, and user management.}
+\resumeItemListEnd
+
+\resumeSubheading
+  {Desi Destiny (Consumer Dating App Startup)}{Remote}
+  {Software Developer}{Sep 2025 -- Jan 2026}
+\resumeItemListStart
+  \resumeItem{Led the frontend and backend engineering team building a consumer dating app, owning architecture decisions, sprint planning, task allocation, and delivery timelines.}
+  \resumeItem{Built secure authentication, real-time chat, and engagement features on scalable database schemas.}
+  \resumeItem{Coordinated developers, designers, and business strategists across UI/UX, API integration, backend, and deployment.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+\vspace{-6pt}
+
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+  {\textbf{CodeForge -- Coding Judge \& Placement Prep Platform} $|$ \emph{React, Node.js, MongoDB, Docker, Socket.io}}{Nov 2025}
+\resumeItemListStart
+  \resumeItem{Built a LeetCode-style judge with a Monaco IDE, 175 DSA problems (1,134 hidden tests), live Socket.io verdicts, timed contests, and a 58-day curriculum (18 modules).}
+  \resumeItem{Sandboxed every submission in a hardened Docker container (no network, read-only filesystem, 512 MB memory cap, PID limit, non-root user) for Python, Java, C++17, and Node.js, with JWT refresh-token rotation.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{Private Result Dispatcher} $|$ \emph{FastAPI, OpenCV, Tesseract, Gemini API, MongoDB}}{Sep 2026}
+\resumeItemListStart
+  \resumeItem{Built a privacy-first portal that parses marksheet PDFs and emails each student only their own result, replacing publicly shared batch sheets.}
+  \resumeItem{Engineered a layout-agnostic OCR pipeline (OpenCV grid fitting, glyph-shape clustering) that sends only low-confidence crops to Gemini for batched verification, with zero PII reaching the LLM.}
+  \resumeItem{Validated on 497 real student records with 26 \texttt{pytest} tests; added a rule-based \texttt{NEEDS\_REVIEW} queue, live SSE progress streaming, and Gmail OAuth/SMTP dispatch.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{AI News Agent -- Telegram Bot} $|$ \emph{Python, LangGraph, Groq, Brave API, SQLite, MCP}}{Nov 2026}
+\resumeItemListStart
+  \resumeItem{Built a LangGraph pipeline that curates, verifies, and delivers Indian and tech news to Telegram three times a day, with duplicate-free delivery.}
+  \resumeItem{Marked stories verified only when 2+ trusted outlets reported them (via Brave Search); added interactive story discussions, fact-checking, and live market data.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{Vibe -- Dating App} $|$ \emph{React Native, Node.js, Express}}{Oct 2026}
+\resumeItemListStart
+  \resumeItem{Designed the core onboarding flow (phone-number OTP verification, name and gender selection) with a consistent, gender-neutral visual direction.}
+  \resumeItem{Developed the discovery and matches interface with clear navigation, restrained styling, and reusable UI components for a smooth user experience.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{RoboGui-Arm -- 6-DOF Robotic Arm HMI \& Gesture Control} $|$ \emph{Three.js, MediaPipe, JavaScript}}{Apr 2026}
+\resumeItemListStart
+  \resumeItem{Built a 6-DOF robotic arm simulator in Three.js with analytical forward/inverse kinematics, joint limits, reachability point clouds, and waypoint playback.}
+  \resumeItem{Added in-browser gesture control via MediaPipe Hands (WebAssembly), mapping wrist position, palm depth, and fist detection to EMA-smoothed 3D targets.}
+\resumeItemListEnd
+
+\item[]\small{\textbf{Additional:} \emph{Astra} (AI voice assistant; FastMCP, LiveKit, Gemini) $|$ \emph{8eenStore} (React e-commerce, customer + admin dashboards) $|$ \emph{Social Media Backup System} (Node.js media backup and restore) $|$ \emph{Health \& Wellness App} (preventive-care hackathon build)}
+\vspace{2pt}
+
+\resumeSubHeadingListEnd
+\vspace{-6pt}
+
+\section{Leadership \& Achievements}
+\begin{itemize}[leftmargin=0.3in, label={$\circ$}]
+  \resumeItem{\textbf{Mentor, Idea Frame Hackathon -- ITM Skills University (Aug 2026):} Selected to mentor teams on ideation, technical feasibility, and prototyping, guiding them from problem statement to working demo.}
+  \resumeItem{\textbf{Hackathons (2024 -- Present):} Led multidisciplinary teams in 4+ national-level hackathons including Mumbai Hacks, shipping AI, EdTech, HealthTech, and Travel-Tech prototypes under tight deadlines.}
+\end{itemize}
+
+\end{document}
