@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="ITM Skills University">
+  <defs>
+    <linearGradient id="itmGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="180" height="180" rx="28" fill="url(#itmGrad)"/>
+  <path d="M100 42 L152 68 L100 94 L48 68 Z" fill="#ffffff"/>
+  <path d="M66 80 L66 108 C66 126 82 138 100 138 C118 138 134 126 134 108 L134 80 L100 97 Z" fill="#ffffff" opacity="0.55"/>
+  <text x="100" y="172" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="4" text-anchor="middle" fill="#ffffff">ITM</text>
+</svg>
