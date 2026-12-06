@@ -64,6 +64,21 @@ function DemoLink({ id }: { id: string }) {
   );
 }
 
+function LiveLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      className="flex shrink-0 items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-500/20 hover:text-white"
+    >
+      <span className="status-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
+      Live
+    </a>
+  );
+}
+
 export default function ProjectsBento({ projects }: { projects: Project[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState<Project | null>(null);
@@ -134,6 +149,7 @@ export default function ProjectsBento({ projects }: { projects: Project[] }) {
                     ))}
                   </span>
                   <span className="flex items-center gap-2">
+                    {p.live && <LiveLink href={p.live} />}
                     {p.demo && <DemoLink id={p.id} />}
                     <button
                       type="button"
@@ -232,12 +248,29 @@ export default function ProjectsBento({ projects }: { projects: Project[] }) {
                         Private repo{active.status ? " · in progress" : ""}
                       </span>
                     )}
+                    {active.live && (
+                      <a
+                        href={active.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-white transition-colors hover:bg-ink"
+                      >
+                        Visit live site
+                        <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden>
+                          <path d="M2 9 L9 2 M3.5 2 H9 V7.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                        </svg>
+                      </a>
+                    )}
                     {active.repo && (
                       <a
                         href={active.repo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-paper transition-colors hover:bg-accent"
+                        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm transition-colors ${
+                          active.live
+                            ? "border border-line bg-card text-ink hover:border-ink"
+                            : "bg-ink text-paper hover:bg-accent"
+                        }`}
                       >
                         View the code
                         <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden>

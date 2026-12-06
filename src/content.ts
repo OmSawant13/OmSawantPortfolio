@@ -96,6 +96,7 @@ export type Project = {
   points: string[];
   stack: string[];
   repo?: string;
+  live?: string;
   visual: Visual;
   wide?: boolean;
   status?: string;
@@ -139,6 +140,7 @@ export const projects: Project[] = [
     ],
     stack: ["React", "Node.js", "MongoDB", "Docker", "Socket.io"],
     repo: "https://github.com/OmSawant13/CODEFROGE",
+    live: "https://codefroge-frontend.vercel.app/",
     visual: "sandbox",
   },
   {
