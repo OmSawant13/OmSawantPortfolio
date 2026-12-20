@@ -181,8 +181,8 @@ function Marquee() {
 
 function Experience() {
   return (
-    <section aria-labelledby="experience" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
-      <Heading id="experience" index="01" label="Experience" intro="Two early-stage startups, real products, real deadlines.">
+    <section aria-labelledby="experience" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <Heading id="experience" index="01" label="Experience" intro="Two early-stage startups so far, and an internship at Viliyo starting January 2027.">
         Where I&apos;ve <Serif>worked</Serif>.
       </Heading>
 
@@ -192,12 +192,26 @@ function Experience() {
             <span className="absolute -left-[7px] top-9 h-3.5 w-3.5 rounded-full border-[3px] border-paper bg-accent ring-1 ring-accent" />
             <article className={`${card} p-6 sm:p-8`}>
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={job.logo} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-2xl" />
+                {job.logo ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img src={job.logo} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-2xl border border-line object-cover" />
+                ) : (
+                  <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink text-2xl font-semibold text-paper">
+                    {job.company[0]}
+                  </span>
+                )}
                 <div className="flex-1">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <h3 className="text-2xl font-medium tracking-[-0.02em]">{job.role}</h3>
+                      <h3 className="flex flex-wrap items-center gap-2.5 text-2xl font-medium tracking-[-0.02em]">
+                        {job.role}
+                        {job.upcoming && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-green-600/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-green-700">
+                            <span className="status-dot h-1.5 w-1.5 rounded-full bg-green-500" />
+                            Starting 4 Jan
+                          </span>
+                        )}
+                      </h3>
                       <p className="mt-0.5 text-muted">
                         {job.company}
                         {job.note && <Serif> · {job.note}</Serif>}
@@ -208,7 +222,8 @@ function Experience() {
                     </span>
                   </div>
                   <p className="mt-4 text-[17px] leading-relaxed">{job.summary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
+                  {job.tags.length > 0 && (
+                  <ul className="mt-4 hidden flex-wrap gap-2 sm:flex">
                     {job.tags.map((t) => (
                       <li key={t} className="flex items-center gap-1.5 rounded-full bg-ink/[0.05] px-3 py-1 text-[13px]">
                         {hasIcon(t) && <TechIcon name={t} size={13} />}
@@ -216,6 +231,8 @@ function Experience() {
                       </li>
                     ))}
                   </ul>
+                  )}
+                  {job.points.length > 0 && (
                   <details className="group/d mt-5 border-t border-line pt-4">
                     <summary className="flex cursor-pointer list-none items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
                       <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current transition-transform group-open/d:rotate-45">
@@ -234,6 +251,7 @@ function Experience() {
                       ))}
                     </ul>
                   </details>
+                  )}
                 </div>
               </div>
             </article>
@@ -264,7 +282,7 @@ function Experience() {
                 <p className="text-muted">
                   <Serif>{l.where}</Serif>
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{l.text}</p>
+                <p className="mt-3 hidden text-sm leading-relaxed text-muted sm:block">{l.text}</p>
               </article>
             ))}
           </div>
@@ -279,7 +297,7 @@ function Experience() {
 function Projects() {
   return (
     <section aria-labelledby="projects" className="bg-ink text-white">
-      <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <Heading
           id="projects"
           index="02"
@@ -327,42 +345,43 @@ function AlsoBuilt() {
 
 function About() {
   return (
-    <section aria-labelledby="about" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+    <section aria-labelledby="about" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <Heading id="about" index="04" label="About">
         A bit about <Serif>me</Serif>.
       </Heading>
 
       <div className="grid gap-3 lg:grid-cols-12">
-        <div className="reveal flex flex-col justify-between gap-10 rounded-[28px] bg-ink p-8 text-paper sm:p-10 lg:col-span-7">
-          <p className="font-serif text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.1] tracking-[-0.01em]">
-            Third-year CS student by day, <span className="text-accent">shipping side projects</span> by night.
-          </p>
-          <p className="max-w-lg text-[15px] leading-relaxed text-paper/60">
-            I&apos;ve learned most of what I know by building: at startups, at hackathons, and
-            on problems a little too big for me. Right now I care most about AI that does
-            real work. I&apos;m looking for an internship where I can learn how strong teams ship.
-          </p>
+        <div className="flex flex-col gap-3 lg:col-span-7">
+          <div className="reveal flex flex-1 flex-col justify-between gap-8 rounded-[28px] bg-ink p-8 text-paper sm:p-10">
+            <p className="font-serif text-[clamp(1.9rem,3.6vw,2.8rem)] leading-[1.1] tracking-[-0.01em]">
+              Third-year CS student by day, <span className="text-accent">shipping side projects</span> by night.
+            </p>
+            <p className="max-w-lg text-[15px] leading-relaxed text-paper/60">
+              I learn by building: at startups, at hackathons, and on problems a little too big for me. Right now I care
+              most about AI that does real work. From January 2027 I&apos;m interning at Viliyo for six months.
+            </p>
+          </div>
+          <dl className="grid grid-cols-2 gap-3">
+            {highlights.map((h) => (
+              <div key={h.label} className={`${card} reveal flex flex-col-reverse justify-end p-5`}>
+                <dt className="mt-1.5 text-[13px] leading-snug text-muted">{h.label}</dt>
+                <dd className="text-4xl font-medium tabular-nums tracking-[-0.05em] sm:text-[44px]">{h.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
-        <figure className={`${card} reveal overflow-hidden lg:col-span-5`}>
+        <figure className="reveal overflow-hidden rounded-[28px] border border-line lg:col-span-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={withBasePath("/om-poster.webp")}
-            alt="Om Sawant — Full-Stack & AI Developer"
+            alt="Om Sawant, full-stack and AI developer, at his laptop"
             width={1086}
             height={1448}
-            className="aspect-[3/4] w-full object-cover lg:h-full"
+            loading="lazy"
+            className="aspect-[3/4] h-auto w-full object-cover"
           />
         </figure>
-
-        <dl className="grid grid-cols-2 gap-3 lg:col-span-12 lg:grid-cols-4">
-          {highlights.map((h) => (
-            <div key={h.label} className={`${card} reveal flex flex-col-reverse justify-end p-5 sm:p-6`}>
-              <dt className="mt-2 text-[13px] leading-snug text-muted">{h.label}</dt>
-              <dd className="text-4xl font-medium tabular-nums tracking-[-0.05em] sm:text-5xl">{h.value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <div className={`${card} reveal p-6 sm:p-7 lg:col-span-4`}>
           <div className="flex items-start justify-between">
@@ -382,7 +401,7 @@ function About() {
           </ul>
         </div>
 
-        <div className={`${card} reveal p-6 sm:p-7 lg:col-span-8`}>
+        <div className={`${card} reveal hidden p-6 sm:block sm:p-7 lg:col-span-8`}>
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Toolbox</p>
           <div className="mt-5 space-y-4">
             {skills.map((s) => (
@@ -425,7 +444,7 @@ function Contact() {
             id="contact"
             className="mt-6 text-[clamp(2.6rem,6vw,5.2rem)] font-medium leading-[0.95] tracking-[-0.045em]"
           >
-            Got an internship or an idea <Serif accent>worth building?</Serif>
+            Got a project or an idea <Serif accent>worth building?</Serif>
           </h2>
           <div className="mt-12 border-t border-white/10 pt-8">
             <a href={`mailto:${site.email}`} className="link-draw break-all text-xl sm:text-3xl">

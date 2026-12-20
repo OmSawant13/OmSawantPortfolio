@@ -8,9 +8,9 @@ import { Arrow } from "./SiteChrome";
 type Cat = Archive["category"];
 
 const cats: Record<Cat, { color: string; glow: string; label: string }> = {
-  AI: { color: "#8E75B2", glow: "rgba(142,117,178,0.55)", label: "AI" },
-  Mobile: { color: "#f43f5e", glow: "rgba(244,63,94,0.45)", label: "Mobile" },
-  Web: { color: "#0ea5e9", glow: "rgba(14,165,233,0.45)", label: "Web" },
+  AI: { color: "#a78bfa", glow: "rgba(167,139,250,0.55)", label: "AI" },
+  Mobile: { color: "#fb7185", glow: "rgba(251,113,133,0.5)", label: "Mobile" },
+  Web: { color: "#38bdf8", glow: "rgba(56,189,248,0.5)", label: "Web" },
   Hackathon: { color: "#ff5b1f", glow: "rgba(255,91,31,0.5)", label: "Hackathon" },
 };
 
@@ -47,6 +47,87 @@ function Glyph({ cat, size = 22 }: { cat: Cat; size?: number }) {
   }
 }
 
+// Illustrated cover for projects without a screenshot: a small mock of the
+// kind of product it is, tinted with the category colour.
+function Cover({ a }: { a: Archive }) {
+  const c = cats[a.category];
+  const tint = (o: number) => `color-mix(in oklab, ${c.color} ${o}%, transparent)`;
+  const panel = "border border-white/10 bg-[#1d1d1c] shadow-[0_24px_50px_-20px_rgba(0,0,0,0.9)]";
+  return (
+    <div
+      className="relative flex h-56 items-center justify-center overflow-hidden bg-ink"
+      style={{
+        backgroundImage: `radial-gradient(70% 85% at 50% 0%, ${tint(45)}, transparent 72%), radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0)`,
+        backgroundSize: "100% 100%, 18px 18px",
+      }}
+    >
+      {a.category === "AI" && (
+        <div className={`-mt-4 w-[74%] rotate-[-2deg] rounded-2xl p-3 ${panel}`}>
+          <div className="ml-auto w-3/5 rounded-xl rounded-br-sm bg-white/[0.08] p-2.5">
+            <div className="h-1.5 w-full rounded bg-white/30" />
+            <div className="mt-1.5 h-1.5 w-2/3 rounded bg-white/30" />
+          </div>
+          <div className="mt-2.5 flex gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-ink" style={{ background: c.color }}>
+              <Glyph cat="AI" size={13} />
+            </span>
+            <div className="w-4/5 rounded-xl rounded-tl-sm p-2.5" style={{ background: tint(22) }}>
+              <div className="h-1.5 w-full rounded" style={{ background: c.color }} />
+              <div className="mt-1.5 h-1.5 w-5/6 rounded" style={{ background: tint(70) }} />
+              <div className="mt-1.5 h-1.5 w-1/2 rounded" style={{ background: tint(70) }} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {a.category === "Web" && (
+        <div className={`-mt-4 w-[74%] rotate-[-2deg] overflow-hidden rounded-xl ${panel}`}>
+          <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
+            <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+            <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+            <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+            <span className="ml-2 truncate rounded-md bg-white/[0.07] px-2 py-0.5 font-mono text-[9px] text-white/60">{a.name}</span>
+          </div>
+          <div className="p-3">
+            <div className="flex items-center justify-between">
+              <div className="h-2 w-16 rounded" style={{ background: c.color }} />
+              <div className="flex gap-1.5">
+                <div className="h-1.5 w-6 rounded bg-white/20" />
+                <div className="h-1.5 w-6 rounded bg-white/20" />
+              </div>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {[85, 45, 65].map((o, i) => (
+                <div key={i}>
+                  <div className="aspect-[4/3] rounded-lg" style={{ background: tint(o) }} />
+                  <div className="mt-1.5 h-1.5 w-4/5 rounded bg-white/20" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {(a.category === "Mobile" || a.category === "Hackathon") && (
+        <div className={`h-[84%] rotate-[-3deg] rounded-[22px] p-1.5 ${panel}`} style={{ aspectRatio: "9 / 17" }}>
+          <div className="relative h-full overflow-hidden rounded-[16px] bg-white/[0.05]">
+            <div className="absolute inset-x-2 top-3 bottom-9 rounded-xl" style={{ background: `linear-gradient(160deg, ${c.color}, ${tint(35)})` }} />
+            <div className="absolute inset-x-0 bottom-2 flex justify-center gap-2">
+              <span className="h-5 w-5 rounded-full bg-white/20" />
+              <span className="h-5 w-5 rounded-full" style={{ background: c.color }} />
+            </div>
+          </div>
+        </div>
+      )}
+
+      <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 backdrop-blur">
+        <span className="h-1.5 w-1.5 rounded-full" style={{ background: c.color }} />
+        {c.label} · {a.year}
+      </span>
+    </div>
+  );
+}
+
 function Preview({ a }: { a: Archive }) {
   const c = cats[a.category];
   return (
@@ -60,26 +141,10 @@ function Preview({ a }: { a: Archive }) {
           </span>
         </div>
       ) : (
-        <div
-          className="relative flex h-52 items-end overflow-hidden bg-ink p-6"
-          style={{ backgroundImage: `radial-gradient(70% 90% at 80% 10%, ${c.glow}, transparent 70%)` }}
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-4 -top-6 select-none whitespace-nowrap font-serif text-[7rem] italic leading-none text-white/[0.07]"
-          >
-            {a.name}
-          </span>
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur" style={{ color: c.color }}>
-            <Glyph cat={a.category} />
-          </span>
-          <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
-            {c.label} · {a.year}
-          </span>
-        </div>
+        <Cover a={a} />
       )}
       <div className="p-6">
-        <h3 className="text-3xl font-medium tracking-[-0.03em]">{a.name}</h3>
+        <h3 className="text-[28px] font-medium leading-tight tracking-[-0.03em]">{a.name}</h3>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{a.description}</p>
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {a.stack.map((s) => (

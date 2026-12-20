@@ -127,17 +127,15 @@ export default function ProjectsBento({ projects }: { projects: Project[] }) {
                 </p>
                 <h3 className="mt-3 text-2xl font-medium tracking-[-0.03em] text-white sm:text-3xl">{p.name}</h3>
 
-                <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <div className="border-l-2 border-white/15 pl-4">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/40">The problem</dt>
-                    <dd className="mt-1.5 text-[15px] leading-relaxed text-white/65">{p.problem}</dd>
-                  </div>
-                  <div className="border-l-2 border-accent pl-4">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
-                      {p.status ? "What I'm building" : "What I built"}
-                    </dt>
-                    <dd className="mt-1.5 text-[15px] leading-relaxed text-white">{p.solution}</dd>
-                  </div>
+                <p className="mt-2 text-[17px] leading-snug text-white/70">{p.tagline}</p>
+
+                <dl className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
+                  {p.metrics.map((m) => (
+                    <div key={m.label} className="flex flex-col-reverse justify-end">
+                      <dt className="mt-1 font-mono text-[9.5px] uppercase leading-snug tracking-wider text-white/40">{m.label}</dt>
+                      <dd className="text-2xl font-medium tabular-nums tracking-[-0.04em] text-white sm:text-[28px]">{m.value}</dd>
+                    </div>
+                  ))}
                 </dl>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-7">

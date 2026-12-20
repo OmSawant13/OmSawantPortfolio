@@ -21,14 +21,16 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  // Origin only: Next adds the GitHub Pages basePath to file URLs itself.
+  metadataBase: new URL(new URL(site.url).origin),
+  alternates: { canonical: site.url },
   title: `${site.name} | ${site.role}`,
   description: site.description,
   authors: [{ name: site.name, url: site.github }],
   openGraph: {
     title: `${site.name} | ${site.role}`,
     description: site.description,
-    url: "/",
+    url: site.url,
     siteName: site.name,
     type: "website",
     locale: "en_IN",

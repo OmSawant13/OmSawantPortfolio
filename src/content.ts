@@ -7,12 +7,12 @@ export const site = {
   name: "Om Sawant",
   role: "Full-stack & AI developer",
   // Change this to the real domain once the site is deployed.
-  url: "https://omsawant.vercel.app",
+  url: "https://omsawant13.github.io/OmSawantPortfolio",
   description:
     "Om Sawant is a Computer Science undergrad and full-stack developer building with React Native, Node.js, LLMs, RAG and computer vision.",
   location: "Navi Mumbai, India",
   timezone: "Asia/Kolkata",
-  status: "Open to internships",
+  status: "Interning at Viliyo from Jan 2027",
   email: "omoffice1305@gmail.com",
   github: "https://github.com/OmSawant13",
   linkedin: "https://www.linkedin.com/in/om-sawant-48155a32a/",
@@ -31,7 +31,8 @@ export type Job = {
   role: string;
   company: string;
   note?: string;
-  logo: string;
+  logo?: string;
+  upcoming?: boolean;
   period: string;
   summary: string;
   tags: string[];
@@ -40,10 +41,19 @@ export type Job = {
 
 export const experience: Job[] = [
   {
+    role: "Intern",
+    company: "Viliyo",
+    period: "Jan – Jun 2027",
+    upcoming: true,
+    summary: "Starting a six-month internship on 4 January 2027.",
+    tags: [],
+    points: [],
+  },
+  {
     role: "Full-stack developer",
     company: "Bundlwise",
     note: "by IIM Kozhikode",
-    logo: withBasePath("/logos/bundlwise_logo.svg"),
+    logo: withBasePath("/logos/bundlwise_logo.webp"),
     period: "Apr – Oct 2026",
     summary: "Shipped features across the mobile app and backend of a subscription-management platform.",
     tags: ["React Native", "Node.js", "Express", "JWT"],
@@ -57,7 +67,7 @@ export const experience: Job[] = [
     role: "Software developer",
     company: "Desi Destiny",
     note: "consumer dating app startup",
-    logo: withBasePath("/logos/desi_destiny_logo.svg"),
+    logo: withBasePath("/logos/desi_destiny_logo.webp"),
     period: "Sep 2025 – Jan 2026",
     summary: "Led the frontend and backend team building a dating app for Indian users.",
     tags: ["Team lead", "Architecture", "Real-time chat", "Auth"],
@@ -98,6 +108,8 @@ export type Project = {
   repo?: string;
   live?: string;
   visual: Visual;
+  tagline: string;
+  metrics: { value: string; label: string }[];
   wide?: boolean;
   status?: string;
   demo?: { src: string; poster: string; caption: string };
@@ -107,6 +119,8 @@ export const projects: Project[] = [
   {
     id: "vibe",
     name: "Vibe",
+    tagline: "A dating app about real people, not endless swiping.",
+    metrics: [{ value: "10", label: "onboarding steps" }, { value: "3", label: "adaptive themes" }, { value: "60fps", label: "gestures" }],
     kind: "Dating app · iOS, Android & web",
     year: "2026",
     status: "Currently working on",
@@ -126,6 +140,8 @@ export const projects: Project[] = [
   {
     id: "codeforge",
     name: "CodeForge",
+    tagline: "A LeetCode-style judge that runs your code safely in Docker.",
+    metrics: [{ value: "175", label: "problems" }, { value: "1,134", label: "hidden tests" }, { value: "4", label: "languages" }],
     kind: "Coding judge & placement prep",
     year: "2025",
     problem:
@@ -146,6 +162,8 @@ export const projects: Project[] = [
   {
     id: "result-dispatcher",
     name: "Private Result Dispatcher",
+    tagline: "Each student gets only their own result, privately.",
+    metrics: [{ value: "497", label: "real records" }, { value: "26", label: "pytest tests" }, { value: "0", label: "PII sent to AI" }],
     kind: "Privacy-first OCR pipeline",
     year: "2026",
     problem:
@@ -165,6 +183,8 @@ export const projects: Project[] = [
   {
     id: "khabri",
     name: "Khabri",
+    tagline: "Verified news on Telegram, three times a day.",
+    metrics: [{ value: "3×", label: "briefings a day" }, { value: "2+", label: "sources to verify" }, { value: "0", label: "repeats" }],
     kind: "AI news agent on Telegram",
     year: "2026",
     problem: "Fake and repeated news spreads fast, and most feeds don't check anything.",
@@ -183,6 +203,8 @@ export const projects: Project[] = [
   {
     id: "robogui-arm",
     name: "RoboGui-Arm",
+    tagline: "Control a 6-axis robot arm with your bare hand.",
+    metrics: [{ value: "6", label: "axes" }, { value: "21", label: "hand points" }, { value: "Real", label: "servo output" }],
     kind: "Robotic arm control",
     year: "2026",
     problem: "Moving a robotic arm joint by joint is slow and unintuitive.",
@@ -206,6 +228,8 @@ export const projects: Project[] = [
   {
     id: "health-link",
     name: "Health-Link",
+    tagline: "Patients, doctors and hospitals on one platform.",
+    metrics: [{ value: "3", label: "portals" }, { value: "AI", label: "X-ray & lab reading" }, { value: "Every", label: "record access logged" }],
     kind: "Healthcare platform · 3 portals",
     year: "2025",
     problem:

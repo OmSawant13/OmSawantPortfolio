@@ -6,6 +6,8 @@ import { Arrow, Footer, Header } from "@/components/SiteChrome";
 export const metadata: Metadata = {
   title: `Demos | ${site.name}`,
   description: "Screen recordings of RoboGui-Arm and Health-Link in action.",
+  alternates: { canonical: `${site.url}/demos` },
+  openGraph: { url: `${site.url}/demos`, title: `Demos | ${site.name}` },
 };
 
 export default function DemosPage() {
