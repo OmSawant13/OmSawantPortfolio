@@ -79,12 +79,26 @@ export default function DemosPage() {
                 </dl>
 
                 <div className="mt-auto flex flex-wrap gap-2 pt-8">
+                  {p.live && (
+                    <a
+                      href={p.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm text-white transition-colors hover:bg-ink"
+                    >
+                      Live site <Arrow />
+                    </a>
+                  )}
                   {p.repo && (
                     <a
                       href={p.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm text-paper transition-colors hover:bg-accent"
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors ${
+                        p.live
+                          ? "border border-line bg-paper text-ink hover:border-ink"
+                          : "bg-ink text-paper hover:bg-accent"
+                      }`}
                     >
                       Code <Arrow />
                     </a>
