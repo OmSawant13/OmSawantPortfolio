@@ -12,7 +12,7 @@ export const site = {
     "Om Sawant is a Computer Science undergrad and full-stack developer building with React Native, Node.js, LLMs, RAG and computer vision.",
   location: "Navi Mumbai, India",
   timezone: "Asia/Kolkata",
-  status: "Interning at Viliyo from Jan 2027",
+  status: "Open to internships",
   email: "omoffice1305@gmail.com",
   github: "https://github.com/OmSawant13",
   linkedin: "https://www.linkedin.com/in/om-sawant-48155a32a/",
@@ -40,15 +40,6 @@ export type Job = {
 };
 
 export const experience: Job[] = [
-  {
-    role: "Intern",
-    company: "Viliyo",
-    period: "Jan – Jun 2027",
-    upcoming: true,
-    summary: "Starting a six-month internship on 4 January 2027.",
-    tags: [],
-    points: [],
-  },
   {
     role: "Full-stack developer",
     company: "Bundlwise",

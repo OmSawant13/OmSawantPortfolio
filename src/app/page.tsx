@@ -182,7 +182,7 @@ function Marquee() {
 function Experience() {
   return (
     <section aria-labelledby="experience" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-      <Heading id="experience" index="01" label="Experience" intro="Two early-stage startups so far, and an internship at Viliyo starting January 2027.">
+      <Heading id="experience" index="01" label="Experience" intro="Two early-stage startups, real products, real deadlines.">
         Where I&apos;ve <Serif>worked</Serif>.
       </Heading>
 
@@ -358,7 +358,7 @@ function About() {
             </p>
             <p className="max-w-lg text-[15px] leading-relaxed text-paper/60">
               I learn by building: at startups, at hackathons, and on problems a little too big for me. Right now I care
-              most about AI that does real work. From January 2027 I&apos;m interning at Viliyo for six months.
+              most about AI that does real work. I&apos;m looking for an internship where I can learn how strong teams ship.
             </p>
           </div>
           <dl className="grid grid-cols-2 gap-3">
