@@ -241,6 +241,7 @@ export type Archive = {
   stack: string[];
   url?: string; // no url = private repo
   live?: string;
+  image?: string;
 };
 
 export const archive: Archive[] = [
@@ -261,6 +262,7 @@ export const archive: Archive[] = [
     stack: ["Node.js", "React", "Gemini", "Llama (Ollama)"],
     url: "https://github.com/OmSawant13/EmailBot",
     live: "https://emailbot-sigma.vercel.app/",
+    image: withBasePath("/previews/emailbot.webp"),
   },
   {
     id: "apnadukan",

@@ -344,7 +344,18 @@ function About() {
           </p>
         </div>
 
-        <dl className="grid grid-cols-2 gap-3 lg:col-span-5">
+        <figure className={`${card} reveal overflow-hidden lg:col-span-5`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={withBasePath("/om-poster.webp")}
+            alt="Om Sawant — Full-Stack & AI Developer"
+            width={1086}
+            height={1448}
+            className="aspect-[3/4] w-full object-cover lg:h-full"
+          />
+        </figure>
+
+        <dl className="grid grid-cols-2 gap-3 lg:col-span-12 lg:grid-cols-4">
           {highlights.map((h) => (
             <div key={h.label} className={`${card} reveal flex flex-col-reverse justify-end p-5 sm:p-6`}>
               <dt className="mt-2 text-[13px] leading-snug text-muted">{h.label}</dt>

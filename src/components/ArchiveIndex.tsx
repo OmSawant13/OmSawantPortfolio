@@ -51,23 +51,33 @@ function Preview({ a }: { a: Archive }) {
   const c = cats[a.category];
   return (
     <div key={a.id} className="preview-in overflow-hidden rounded-[28px] border border-line bg-card">
-      <div
-        className="relative flex h-52 items-end overflow-hidden bg-ink p-6"
-        style={{ backgroundImage: `radial-gradient(70% 90% at 80% 10%, ${c.glow}, transparent 70%)` }}
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-4 -top-6 select-none whitespace-nowrap font-serif text-[7rem] italic leading-none text-white/[0.07]"
+      {a.image ? (
+        <div className="relative h-56 overflow-hidden border-b border-line bg-[#f5f2eb]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={a.image} alt={`${a.name} preview`} className="h-full w-full object-cover object-center" />
+          <span className="absolute bottom-3 right-3 rounded-full bg-ink/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-paper backdrop-blur">
+            {c.label} · {a.year}
+          </span>
+        </div>
+      ) : (
+        <div
+          className="relative flex h-52 items-end overflow-hidden bg-ink p-6"
+          style={{ backgroundImage: `radial-gradient(70% 90% at 80% 10%, ${c.glow}, transparent 70%)` }}
         >
-          {a.name}
-        </span>
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur" style={{ color: c.color }}>
-          <Glyph cat={a.category} />
-        </span>
-        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
-          {c.label} · {a.year}
-        </span>
-      </div>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -right-4 -top-6 select-none whitespace-nowrap font-serif text-[7rem] italic leading-none text-white/[0.07]"
+          >
+            {a.name}
+          </span>
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-white backdrop-blur" style={{ color: c.color }}>
+            <Glyph cat={a.category} />
+          </span>
+          <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+            {c.label} · {a.year}
+          </span>
+        </div>
+      )}
       <div className="p-6">
         <h3 className="text-3xl font-medium tracking-[-0.03em]">{a.name}</h3>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{a.description}</p>
@@ -207,6 +217,14 @@ export default function ArchiveIndex({ items }: { items: Archive[] }) {
                 {/* On small screens the preview opens inline under the name */}
                 {on && (
                   <div className="preview-in pb-5 lg:hidden">
+                    {a.image && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={a.image}
+                        alt={`${a.name} preview`}
+                        className="mb-3 aspect-[16/7] w-full rounded-2xl border border-line object-cover object-center"
+                      />
+                    )}
                     <p className="text-[15px] leading-relaxed text-muted">{a.description}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <span className="font-mono text-[11px] text-faint">{a.stack.join(" · ")}</span>
