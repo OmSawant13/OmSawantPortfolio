@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Archive } from "@/content";
 import TechIcon, { hasIcon } from "./TechIcon";
+import { Arrow } from "./SiteChrome";
 
 type Cat = Archive["category"];
 
@@ -78,27 +79,42 @@ function Preview({ a }: { a: Archive }) {
             </li>
           ))}
         </ul>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {a.live && (
+            <a
+              href={a.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm text-white transition-colors hover:bg-ink"
+            >
+              Visit live site
+              <Arrow />
+            </a>
+          )}
           {a.url ? (
             <a
               href={a.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm text-paper transition-colors hover:bg-accent"
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors ${
+                a.live
+                  ? "border border-line bg-paper text-ink hover:border-ink"
+                  : "bg-ink text-paper hover:bg-accent"
+              }`}
             >
               View on GitHub
-              <svg width="11" height="11" viewBox="0 0 11 11" aria-hidden>
-                <path d="M2 9 L9 2 M3.5 2 H9 V7.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-              </svg>
+              <Arrow />
             </a>
           ) : (
-            <span className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted">
-              <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
-                <rect x="1" y="5" width="8" height="6.5" rx="1" fill="currentColor" />
-                <path d="M2.8 5 V3.5 a2.2 2.2 0 0 1 4.4 0 V5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-              </svg>
-              Private repo
-            </span>
+            !a.live && (
+              <span className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm text-muted">
+                <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden>
+                  <rect x="1" y="5" width="8" height="6.5" rx="1" fill="currentColor" />
+                  <path d="M2.8 5 V3.5 a2.2 2.2 0 0 1 4.4 0 V5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                </svg>
+                Private repo
+              </span>
+            )
           )}
         </div>
       </div>
@@ -166,6 +182,12 @@ export default function ArchiveIndex({ items }: { items: Archive[] }) {
                   </span>
                   <span className="font-mono text-[10px] text-faint">{a.year}</span>
                   <span className="ml-auto flex items-center gap-2">
+                    {a.live && (
+                      <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-emerald-700 sm:inline-flex">
+                        <span className="status-dot h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                        live
+                      </span>
+                    )}
                     {!a.url && (
                       <span className="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-faint sm:inline">
                         private
@@ -188,13 +210,20 @@ export default function ArchiveIndex({ items }: { items: Archive[] }) {
                     <p className="text-[15px] leading-relaxed text-muted">{a.description}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <span className="font-mono text-[11px] text-faint">{a.stack.join(" · ")}</span>
-                      {a.url ? (
-                        <a href={a.url} target="_blank" rel="noopener noreferrer" className="link-draw ml-auto text-sm font-medium">
-                          GitHub ↗
-                        </a>
-                      ) : (
-                        <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-faint">private repo</span>
-                      )}
+                      <span className="ml-auto flex items-center gap-3">
+                        {a.live && (
+                          <a href={a.live} target="_blank" rel="noopener noreferrer" className="link-draw text-sm font-medium text-accent">
+                            Live ↗
+                          </a>
+                        )}
+                        {a.url ? (
+                          <a href={a.url} target="_blank" rel="noopener noreferrer" className="link-draw text-sm font-medium">
+                            GitHub ↗
+                          </a>
+                        ) : (
+                          !a.live && <span className="font-mono text-[10px] uppercase tracking-wider text-faint">private repo</span>
+                        )}
+                      </span>
                     </div>
                   </div>
                 )}

@@ -240,6 +240,7 @@ export type Archive = {
   description: string;
   stack: string[];
   url?: string; // no url = private repo
+  live?: string;
 };
 
 export const archive: Archive[] = [
@@ -259,6 +260,7 @@ export const archive: Archive[] = [
     description: "Two AI agents, a Drafter and an Auditor, that write and review emails together. Understands Hinglish.",
     stack: ["Node.js", "React", "Gemini", "Llama (Ollama)"],
     url: "https://github.com/OmSawant13/EmailBot",
+    live: "https://emailbot-sigma.vercel.app/",
   },
   {
     id: "apnadukan",
